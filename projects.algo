@@ -1,0 +1,124 @@
+ALGORITHM check-algo-2
+VAR
+    set1, set2: ARRAY_OF INTEGER[5];
+    i, j: INTEGER;
+    sum: INTEGER := 0;
+    found: BOOLEAN := FALSE; // Initialize a flag to track if an element is found in both sets
+BEGIN
+    FOR i FROM 0 TO set1.length-1 DO
+        found := FALSE; // Reset the found flag for each element in set1
+        FOR j FROM 0 TO set2.length-1 DO
+            IF (set1[i] == set2[j]) THEN
+                found := TRUE; // Mark that the element is found in both sets
+                BREAK; // Exit the inner loop
+            END_IF
+        END_FOR
+
+        IF found == FALSE THEN
+            sum := sum + set1[i]; // Add to sum only if the element is not found in both sets
+        END_IF
+        
+    END_FOR
+
+    FOR i FROM 0 TO set2.length-1 DO
+        found := FALSE; // Reset the found flag for each element in set1
+        FOR j FROM 0 TO set1.length-1 DO
+            IF (set2[i] == set1[j]) THEN
+                found := TRUE; // Mark that the element is found in both sets
+                BREAK; // Exit the inner loop
+            END_IF
+        END_FOR
+
+        IF found == FALSE THEN
+            sum := sum + set2[i]; // Add to sum only if the element is not found in both sets
+        END_IF
+        
+    END_FOR
+
+    Write(sum); // Output the sum of distinct elements
+END
+PROCEDURE dot_product(v1,v2 : ARRAY_OF INTEGER, dot : INTEGER)
+VAR
+    i : INTEGER;
+BEGIN             
+    dot :=0;
+    i:=0;
+    IF (v1.length <> v2.length) THEN
+        Write("vectors with different sizes we cannot calculate dot product");
+        dot := NaN; // NaN : not definte number
+    END_IF
+    WHILE (i < v1.length ) DO
+        dot := dot + v1[i]*v2[i];
+        i := i + 1; // Increment i to avoid infinite loop
+    END_WHILE
+END
+
+//  [5, 2, 3]
+//  [4, 0, 6]
+// 2) 
+ALGORITHM orth_vectors
+VAR
+    v1,v2 : ARRAY_OF INTEGER [50];
+    dot : INTEGER;
+BEGIN
+    // Read Size of elements of V1 
+    n1 := read_size();
+    // Read elements of V1
+    read_array(n1,v1);
+    // Read Size of elements of V2 
+    n2 := read_size();
+    // Read elements of V2
+    read_array(n2,v2);
+    
+    dot_product(v1,v2,dot);
+    IF (dot == 0) THEN
+        Write("V1 and V2 are orthogonal");
+    ELSE
+        Write("V1 and V2 are not orthogonal");
+    END_IF
+END
+
+// 3)
+
+FUNCTION dot_product(v1,v2 : ARRAY_OF INTEGER) : FLOAT
+VAR
+    i : INTEGER;
+    dot: FLOAT;
+BEGIN
+    dot :=0;
+    i:=0;
+    IF (v1.length <> v2.length) THEN
+        Write("vectors with different sizes we cannot calculate dot product");
+        RETURN NaN; // NaN : not definte number
+    END_IF
+    WHILE (i <v1.length ) DO
+        dot := dot + v1[i]*v2[i];
+        i := i + 1; // Increment i to avoid infinite loop
+    END_WHILE
+    RETURN dot ;
+END
+
+ALGORITHM orth_vectors
+VAR
+    v1,v2 : ARRAY_OF INTEGER [50];
+    dot : INTEGER;
+BEGIN
+    // Read Size of elements of V1 
+    n1 := read_size();
+    Read(n1);
+    // Read elements of V1
+    read_array(n1,v1);
+
+    // Read Size of elements of V2 
+    n2 := read_size();
+    // Read elements of V2
+    read_array(n2,v2);
+
+    dot := dot_product(v1,v2);
+
+    IF (dot = 0) THEN
+        Write("V1 and V2 are orthogonal");
+    ELSE
+        Write("V1 and V2 are not orthogonal");
+    END_IF
+END
